@@ -362,7 +362,9 @@ module axi_riscv_lrsc #(
         .full_o             (),
         .empty_o            ()
     );
-    assign rifq_inp_data.excl = ar_push_excl;
+    // EXOKAY only for granted reservations. ar_push_res stays 0 while
+    // conflicting writes are in flight.
+    assign rifq_inp_data.excl = ar_push_res;
 
     // Fork requests from AR into reservation table and queue of in-flight reads.
     stream_fork #(
