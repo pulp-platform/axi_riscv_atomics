@@ -131,6 +131,11 @@ package tb_axi_pkg;
                     end
                 end
             join
+            if (atop[axi_pkg::ATOP_R_RESP] && b_resp == axi_pkg::RESP_OKAY) begin
+                assert (r_beat.r_resp == axi_pkg::RESP_OKAY)
+                    else $error("ATOP 0x%02x: expected RRESP OKAY, got 0x%x (ID 0x%x)",
+                                atop, r_beat.r_resp, id);
+            end
             map_axi2sys_data(address, result, size, result);
         endtask : axi_write
 
