@@ -924,7 +924,9 @@ module axi_riscv_amos #(
                     slv_r_valid_o = 1'b0;
                     // Store data
                     r_data_d    = mst_r_data_i;
-                    r_resp_d    = mst_r_resp_i;
+                    // Report internal exclusive read success as a normal AMO response.
+                    r_resp_d    = (mst_r_resp_i == axi_pkg::RESP_EXOKAY) ?
+                                  axi_pkg::RESP_OKAY : mst_r_resp_i;
                     r_user_d    = mst_r_user_i;
                     r_d_valid_d = 1'b1;
                     if (atop_valid_q == STORE) begin
